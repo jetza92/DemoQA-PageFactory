@@ -24,7 +24,7 @@ public class LoginTest extends BaseTest {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.navigate().to("https://demoqa.com/");
-        excelReader = new ExcelReader("/Users/jetza92/Downloads/TestData.xlsx");
+        excelReader = new ExcelReader("src/main/resources/TestData.xlsx");
 
 
 

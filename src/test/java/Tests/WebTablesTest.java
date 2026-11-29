@@ -16,7 +16,6 @@ import java.time.Duration;
 
 public class WebTablesTest extends BaseTest {
 
-    ExcelReader excelReader = new ExcelReader("/Users/jetza92/Downloads/WebTables.xlsx");
 
     public WebTablesTest() throws IOException {
     }
@@ -25,11 +24,11 @@ public class WebTablesTest extends BaseTest {
     @BeforeMethod
     public void pageSetUp() throws InterruptedException, IOException {
         driver = new ChromeDriver();
+        excelReader = new ExcelReader("src/main/resources/WebTables.xlsx");
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.navigate().to("https://demoqa.com/");
-
 
         homePage = new HomePage();
         sidebarPage = new SidebarPage();
@@ -48,18 +47,6 @@ public class WebTablesTest extends BaseTest {
         String salary = String.valueOf(excelReader.getStringData("Sheet1", 1, 4));
         String department = excelReader.getStringData("Sheet1", 1, 5);
 
-        // Kada kreiram novog korisnika, taj korisnik se doda u novi red
-        // ispod postojecih korisnika
-        // Iz tog razloga bismo koristili .get(3) kada hocemo da dohvatimo taj red
-        // jer je novi korisnik u 4. redu
-        // U nekoj idealnoj situaciji na testnim okruzenjima bismo brisali
-        // sve rekorde pre nego sto dodamo nove
-        // Ako bismo testirali na visim okruzenjima onda ne bismo smeli da brisemo
-        // rekorde, ali u tom slucaju bismo proverili koliko rekorda
-        // postoji pre nego sto mi dodamo novi
-        // Zato kreiramo promenljivu koja ce da proveri koliko ima trenutno rekorda
-        // Jer danas je to 3, sutra moze biti 10 ili 0
-
         int numberOfCurrentRecords = webTablesPage.getTableRows().size();
         scrollToElement(webTablesPage.addButton);
         wait.until(ExpectedConditions.elementToBeClickable(webTablesPage.addButton));
@@ -72,10 +59,6 @@ public class WebTablesTest extends BaseTest {
         webTablesPage.departmentInput(department);
         webTablesPage.clickOnSubmitButton();
 
-        // Nemojte mesati funkciju .size() kada hvatamo listu
-        // i .get() kada trazimo element u listi
-        // .size() nije indeksiran broj - u ovom slucaju postoje 3 rekorda i int = 3
-        // A novi rekord koji smo dodali jeste indeksiran i on se moze naci preko .get(3)
         String recordRow = webTablesPage.getTableRows().get(numberOfCurrentRecords).getText();
         Assert.assertTrue(recordRow.contains(firstName));
         Assert.assertTrue(recordRow.contains(lastName));
