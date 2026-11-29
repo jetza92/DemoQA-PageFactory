@@ -21,6 +21,8 @@ public class BaseTest {
     public ProfilePage profilePage;
     public TextBoxPage textBoxPage;
     public WebTablesPage webTablesPage;
+    public BookStorePage bookStorePage;
+    public BookDetailsPage bookDetailsPage;
     public ExcelReader excelReader;
 
     @BeforeClass

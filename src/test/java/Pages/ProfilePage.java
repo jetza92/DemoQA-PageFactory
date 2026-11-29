@@ -17,6 +17,12 @@ public class ProfilePage extends BaseTest {
     public WebElement profileName;
     @FindBy(id = "submit")
     public List<WebElement> profileButtons;
+    @FindBy(id = "gotoStore")
+    public WebElement goToBookStoreButton;
+    @FindBy(linkText = "Git Pocket Guide")
+    public WebElement book1;
+    @FindBy(linkText = "Speaking JavaScript")
+    public WebElement book2;
 
     //-----------------------
 
@@ -31,6 +37,10 @@ public class ProfilePage extends BaseTest {
             }
         }
         return null;
+    }
+
+    public void clickOnGoToBookstoreButton() {
+        goToBookStoreButton.click();
     }
 
 }
